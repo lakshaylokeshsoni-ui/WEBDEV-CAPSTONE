@@ -1,40 +1,154 @@
-# SocietyHub — Apartment Society Manager
+# 🏢 SocietyHub – Apartment Society Management System
 
-A full-stack MERN starter implementing resident, guard and admin workflows.
+SocietyHub is a full-stack web application designed to simplify and digitize apartment society management. It provides a centralized platform for residents, security guards, and administrators to manage daily society activities efficiently.
 
-## Requirements
-- Node.js 18+
-- MongoDB running locally or a MongoDB Atlas connection string
+## 🚀 Features
 
-## Setup
+### 👤 Resident
+- Secure registration and login
+- View society notices and announcements
+- Submit and track complaints
+- View maintenance dues
+- Generate visitor passes
 
-### Backend
+### 🛡️ Security Guard
+- Secure guard login
+- View and verify visitor passes
+- Manage visitor entry verification
+
+### 👨‍💼 Admin
+- Secure admin login
+- Create and manage guard accounts
+- Manage society notices
+- Monitor complaints
+- Manage maintenance dues
+- Oversee visitor management
+
+## 🛠️ Tech Stack
+
+**Frontend**
+- React.js
+- Vite
+- React Router DOM
+- Context API
+- CSS
+- Lucide React
+
+**Backend**
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
+- JSON Web Tokens (JWT)
+- bcrypt
+
+## 📂 Project Structure
+
+```text
+SocietyHub/
+│
+├── backend/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── utils/
+│   └── server.js
+│
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── context/
+│   │   ├── App.jsx
+│   │   └── api.js
+│   └── package.json
+│
+├── .gitignore
+└── README.md
+```
+
+## ⚙️ Installation & Setup
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/lakshaylokeshsoni-ui/SocietyHub.git
+cd SocietyHub
+```
+
+### 2. Backend Setup
+
 ```bash
 cd backend
-cp .env.example .env
 npm install
+```
+
+Create a `.env` file inside the backend folder:
+
+```env
+PORT=5000
+MONGO_URI=your_mongodb_connection_string
+JWT_ACCESS_SECRET=your_access_secret
+JWT_REFRESH_SECRET=your_refresh_secret
+ACCESS_TOKEN_MINUTES=15
+REFRESH_TOKEN_DAYS=7
+CLIENT_URL=http://localhost:5173
+```
+
+Start the backend:
+
+```bash
 npm run dev
 ```
 
-### Frontend (new terminal)
+### 3. Frontend Setup
+
+Open another terminal:
+
 ```bash
 cd frontend
 npm install
+```
+
+Start the frontend:
+
+```bash
 npm run dev
 ```
-Frontend: http://localhost:5173  
-Backend: http://localhost:5000
 
-Create the first admin using `POST /api/auth/register` with `"role":"admin"` in development. In a real deployment, public admin registration must be disabled and admin creation restricted.
+Open the application at:
 
-## Demo workflow
-1. Register a resident and a guard from the register screen.
-2. Register an admin (development only) or update a user's role in MongoDB.
-3. Admin creates notices and monthly dues.
-4. Resident raises complaints and creates visitor passes.
-5. Guard verifies the pass code. A pass is consumed exactly once.
+```text
+http://localhost:5173
+```
 
-## Security notes
-- Access JWTs are short-lived; refresh JWTs are stored hashed in the database and rotated on refresh.
-- For production, move refresh tokens to secure, HttpOnly cookies, add rate limiting, email/phone verification, audit logs, HTTPS, CSRF protections where applicable, and restrict admin provisioning.
-- Payment status is an administrative record only; no payment gateway is integrated.
+## 🔐 Authentication & Security
+
+- JWT-based authentication
+- Access and refresh token mechanism
+- Password hashing using bcrypt
+- Role-based authorization
+- Protected API routes
+- Separate permissions for Residents, Guards, and Admins
+
+## 🎯 Project Objective
+
+The main objective of SocietyHub is to reduce manual paperwork, improve communication, streamline visitor management, and make apartment society operations more organized and efficient.
+
+## 🔮 Future Enhancements
+
+- Online maintenance payment integration
+- Real-time notifications
+- Email and SMS alerts
+- Advanced analytics dashboard
+- Mobile application support
+
+## 👩‍💻 Author
+
+**Lakshay**
+
+Full Stack Development Project
+
+---
+
+⭐ If you find this project useful, feel free to star the repository!
